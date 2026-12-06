@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fz" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="13"/></filter><filter id="fz2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<svg class="defs" width="0" height="0" aria-hidden="true"><filter id="fz" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="13"/></filter><filter id="fz2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
 <div class="bar" id="bar"></div>
 <nav><b>Mocopu</b><a class="btn" href="#entry">申し込む</a></nav>
 
@@ -80,23 +80,23 @@
         <label class="chip"><input type="radio" name="col" value="ブルー（ふわ）" checked><span>💙 ブルー</span></label>
         <label class="chip"><input type="radio" name="col" value="ベージュ（もこ）"><span>🤎 ベージュ</span></label></div></fieldset>
       <fieldset><label class="t" for="nm">お名前</label><input type="text" id="nm" autocomplete="name" placeholder="例）もこ 太郎"><p class="err" id="e-nm"></p>
-        <label class="t" for="em" style="margin-top:10px">メールアドレス</label><input type="email" id="em" autocomplete="email" placeholder="you@example.com"><p class="err" id="e-em"></p></fieldset>
+        <label class="t" for="em">メールアドレス</label><input type="email" id="em" autocomplete="email" placeholder="you@example.com"><p class="err" id="e-em"></p></fieldset>
       <p class="err" id="e-g"></p>
       <div class="tot"><span>合計</span><b id="tot">¥2,200</b></div>
-      <button class="btn" id="toConf" style="width:100%">入力内容を確認する</button>
+      <button class="btn" id="toConf">入力内容を確認する</button>
     </div>
 
     <div id="s2" class="hid">
-      <h3 style="font-size:30px;margin-bottom:14px">ご入力内容の確認</h3>
+      <h3>ご入力内容の確認</h3>
       <div class="sum" id="sum"></div>
       <div class="acts"><button class="btn ghost" id="back">← 修正する</button><button class="btn" id="go">この内容で申し込む</button></div>
     </div>
 
     <div id="s3" class="hid done">
-      <div style="font-size:54px">🎈</div>
-      <h3 style="font-size:36px">Thank you!</h3>
+      <div class="balloon">🎈</div>
+      <h3>Thank you!</h3>
       <p>ご来場をお待ちしています。<br>ふわ〜っと会いましょう。</p>
-      <div class="tk"><div class="note">TICKET No.</div><b style="font:700 26px var(--serif);color:var(--ink)" id="tn"></b><div id="tsum" style="font-size:14px;margin-top:6px"></div><div class="qr" id="qr"></div></div>
+      <div class="tk"><div class="note">TICKET No.</div><b id="tn"></b><div id="tsum"></div><div class="qr" id="qr"></div></div>
       <button class="btn ghost" onclick="location.reload()">最初に戻る</button>
     </div>
   </div>
