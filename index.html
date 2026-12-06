@@ -1,109 +1,338 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mocopu New friends! – Secret Amusement park</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Zen+Maru+Gothic:wght@400;700&family=Klee+One:wght@600&family=Lato:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mocopu New friends! – Secret Amusement park</title>
+
+  <!-- Google Fonts：Playfair Display（英字見出し）/ Zen Maru Gothic（本文）/ Klee One（吹き出し）/ Lato（小見出し） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Zen+Maru+Gothic:wght@400;700&family=Klee+One:wght@600&family=Lato:wght@400&display=swap" rel="stylesheet">
+
+  <!-- デザイン（色・レイアウト・動き）は css/style.css、動きとフォームの処理は js/script.js -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<svg class="defs" width="0" height="0" aria-hidden="true"><filter id="fz" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="13"/></filter><filter id="fz2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
-<div class="bar" id="bar"></div>
-<nav><b>Mocopu</b><a class="btn" href="#entry">申し込む</a></nav>
 
-<header class="hero" id="top">
-  <div class="hcard"></div>
-  <div class="side r">Secret Amusement park</div><div class="side l">Secret Amusement park</div>
-  <div class="new">New friends!</div>
-  <div class="duo" id="heroDuo"></div>
-  <h1 id="ttl" aria-label="Mocopu"></h1>
-  <div class="hint">↓ もこぷーをタッチしてみてね ↓</div>
-</header>
+  <!-- ふわふわ質感用のSVGフィルター（画面には表示されない） -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <filter id="fz" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="13"/>
+    </filter>
+    <filter id="fz2" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+  </svg>
 
-<div class="mq"><div id="mq"></div></div>
+  <!-- ========== ヘッダー ========== -->
+  <!-- スクロールの進み具合を示す上部のバー（幅はJSで変更） -->
+  <div class="bar" id="bar"></div>
 
-<section>
-  <div class="rv">
-  <h2 class="mr">ふわもこ達に、<br>会いに行こう。</h2>
-  <p class="lead">ひみつの遊園地「Secret Amusement park」に、ふわふわの新しい仲間がやってきました。ブルーの“ふわ”とベージュの“もこ”。ふたりと遊んで、触れて、ちいさな冒険へ。ここでしか会えない一日限りのテーマパークです。</p></div>
-  <div class="grid">
-    <div class="c rv"><svg class="ill" viewBox="0 0 200 120" aria-hidden="true"><rect x="20" y="10" width="72" height="98" fill="#fbefa6" transform="rotate(-6 56 59)"/><g filter="url(#fz2)"><ellipse cx="38" cy="68" rx="11" ry="7" fill="#bcd5ef" transform="rotate(-25 38 68)"/><ellipse cx="72" cy="64" rx="11" ry="7" fill="#bcd5ef" transform="rotate(25 72 64)"/><circle cx="55" cy="68" r="19" fill="#bcd5ef"/></g><circle cx="48" cy="67" r="1.8" fill="#4b2b25"/><circle cx="62" cy="67" r="1.8" fill="#4b2b25"/><g fill="none" stroke="#8e3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M118 44l6-11h30l6 11"/><rect x="100" y="44" width="78" height="52" rx="12" fill="#fff9ef"/><circle cx="139" cy="70" r="17" fill="#e3c9a8"/><circle cx="139" cy="70" r="7"/></g><circle cx="167" cy="55" r="3" fill="#8e3b2f"/><path d="M95 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#e3c9a8"/><path d="M176 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#bcd5ef"/></svg><div class="n">01</div><h3>もこもこ撮影ゾーン</h3><p>黄色いフォトセットで、巨大もこぷーと一緒に記念撮影。</p></div>
-    <div class="c rv"><svg class="ill" viewBox="0 0 200 120" aria-hidden="true"><g filter="url(#fz2)" fill="#bcd5ef"><circle cx="50" cy="104" r="15"/><circle cx="80" cy="100" r="19"/><circle cx="118" cy="101" r="20"/><circle cx="150" cy="104" r="15"/><rect x="50" y="98" width="100" height="20"/></g><g stroke="#8e3b2f" stroke-width="3" stroke-linecap="round"><path d="M100 4v10M55 52v46M100 52v46M145 52v46" fill="none"/></g><path d="M100 6l14 4-14 4z" fill="#8e3b2f"/><path d="M26 52Q100 -8 174 52z" fill="#f3b6a8" stroke="#8e3b2f" stroke-width="3" stroke-linejoin="round"/><g fill="#fbefa6" stroke="#8e3b2f" stroke-width="3"><path d="M26 52a12 12 0 0 0 24 0M50 52a12 12 0 0 0 24 0M74 52a12 12 0 0 0 24 0M98 52a12 12 0 0 0 24 0M122 52a12 12 0 0 0 24 0M146 52a12 12 0 0 0 28 0"/></g><g filter="url(#fz2)" fill="#e3c9a8"><ellipse cx="82" cy="80" rx="9" ry="5" transform="rotate(-25 82 80)"/><ellipse cx="118" cy="80" rx="9" ry="5" transform="rotate(25 118 80)"/><circle cx="100" cy="82" r="13"/></g><circle cx="95" cy="81" r="1.8" fill="#4b2b25"/><circle cx="105" cy="81" r="1.8" fill="#4b2b25"/></svg><div class="n">02</div><h3>ふわふわ・ライド</h3><p>雲みたいなメリーゴーランドでゆったり空中さんぽ。</p></div>
-    <div class="c rv"><svg class="ill" viewBox="0 0 200 120" aria-hidden="true"><g filter="url(#fz2)" fill="#bcd5ef"><circle cx="62" cy="64" r="38"/></g><g fill="none" stroke="#8e3b2f" stroke-width="2.5" stroke-linecap="round"><path d="M30 50Q62 70 94 46M26 68Q62 86 98 62M38 90Q62 78 84 92M44 34Q70 44 86 32"/><path d="M96 76Q120 112 140 92T168 104" stroke-dasharray="2 6"/></g><g stroke="#8e3b2f" stroke-width="4" stroke-linecap="round"><path d="M118 20l60 62M178 20l-60 62"/></g><circle cx="118" cy="20" r="5" fill="#f3b6a8"/><circle cx="178" cy="20" r="5" fill="#f3b6a8"/><g filter="url(#fz2)" fill="#e3c9a8"><ellipse cx="132" cy="96" rx="10" ry="6" transform="rotate(-25 132 96)"/><ellipse cx="166" cy="96" rx="10" ry="6" transform="rotate(25 166 96)"/><circle cx="149" cy="98" r="15"/></g><circle cx="143" cy="97" r="2" fill="#4b2b25"/><circle cx="155" cy="97" r="2" fill="#4b2b25"/></svg><div class="n">03</div><h3>お迎えワークショップ</h3><p>毛糸を選んで、自分だけのもこぷーマスコットを手作り。</p></div>
-  </div>
-</section>
+  <nav>
+    <b>Mocopu</b>
+    <a class="btn" href="#entry">申し込む</a>
+  </nav>
 
-<section class="play rv" id="play">
-  <div class="eyebrow">Touch &amp; Play</div>
-  <h2 class="mr">ふわふわ度を<br>あげよう</h2>
-  <p>もこぷーをなでてみよう。10回なでると…？</p>
-  <div class="duo" id="playDuo"></div>
-  <div class="meter"><i id="mt"></i></div>
-  <div class="rew" id="rew">なでた回数：0 / 10</div>
-</section>
 
-<section id="info">
-  <div class="rv"><div class="eyebrow">Information</div><h2>Event Info</h2></div>
-  <div class="info">
-    <div class="c rv"><h3>日時</h3>
-      <div class="row"><span>開催日</span><b>11/21(土)・22(日)・23(月・祝)</b></div>
-      <div class="row"><span>時間</span><b>10:00 – 18:00</b></div>
-      <div class="row"><span>入場枠</span><b>90分入替制</b></div>
-      <p class="note">※ 日程・時間は仮設定です</p></div>
-    <div class="c rv"><h3>料金</h3>
-      <div class="row"><span>おとな（中学生以上）</span><b>¥2,200</b></div>
-      <div class="row"><span>こども（4歳〜小学生）</span><b>¥1,200</b></div>
-      <div class="row"><span>3歳以下</span><b>無料</b></div>
-      <p class="note">※ 入場特典：もこぷーミニカード（全員）／料金は仮設定です</p></div>
-    <div class="c rv"><h3>アクセス</h3>
-      <p><b>Secret Amusement park 特設会場（仮）</b><br>東京都渋谷区○○ 1-2-3 ふわビル 3F</p>
-      <ul class="route"><li>JR山手線「渋谷駅」ハチ公口</li><li>徒歩8分 ・ 黄色い風船が目印</li><li>特設会場 到着！</li></ul></div>
-  </div>
-</section>
+  <!-- ========== ヒーロー（ファーストビュー） ========== -->
+  <header class="hero" id="top">
+    <div class="hcard"></div>
+    <div class="side r">Secret Amusement park</div><div class="side l">Secret Amusement park</div>
+    <div class="new">New friends!</div>
 
-<section id="entry">
-  <div class="rv"><div class="eyebrow">Entry</div><h2 class="mr">参加申し込み</h2><p class="note">※ デモフォームです。入力内容は送信・保存されません。</p></div>
-  <div class="form rv">
-    <div class="steps"><span class="on" id="p1">1 入力</span><span id="p2">2 確認</span><span id="p3">3 完了</span></div>
+    <!-- ふわ・もこ は js/script.js が #heroDuo の中に入れる -->
+    <div class="duo" id="heroDuo"></div>
 
-    <div id="s1">
-      <fieldset><legend>日にちを選ぶ</legend><div class="chips" id="dates"></div></fieldset>
-      <fieldset><legend>時間枠を選ぶ</legend><div class="chips" id="slots"></div></fieldset>
-      <fieldset><legend>人数</legend>
-        <div class="st"><span>おとな ¥2,200</span><div><button type="button" data-k="a" data-d="-1" aria-label="おとなを減らす">−</button><span id="va">1</span><button type="button" data-k="a" data-d="1" aria-label="おとなを増やす">＋</button></div></div>
-        <div class="st"><span>こども ¥1,200</span><div><button type="button" data-k="c" data-d="-1" aria-label="こどもを減らす">−</button><span id="vc">0</span><button type="button" data-k="c" data-d="1" aria-label="こどもを増やす">＋</button></div></div>
-        <div class="st"><span>3歳以下 無料</span><div><button type="button" data-k="i" data-d="-1" aria-label="3歳以下を減らす">−</button><span id="vi">0</span><button type="button" data-k="i" data-d="1" aria-label="3歳以下を増やす">＋</button></div></div>
-      </fieldset>
-      <fieldset><legend>お迎えしたい子（ワークショップ）</legend><div class="chips">
-        <label class="chip"><input type="radio" name="col" value="ブルー（ふわ）" checked><span>💙 ブルー</span></label>
-        <label class="chip"><input type="radio" name="col" value="ベージュ（もこ）"><span>🤎 ベージュ</span></label></div></fieldset>
-      <fieldset><label class="t" for="nm">お名前</label><input type="text" id="nm" autocomplete="name" placeholder="例）もこ 太郎"><p class="err" id="e-nm"></p>
-        <label class="t" for="em">メールアドレス</label><input type="email" id="em" autocomplete="email" placeholder="you@example.com"><p class="err" id="e-em"></p></fieldset>
-      <p class="err" id="e-g"></p>
-      <div class="tot"><span>合計</span><b id="tot">¥2,200</b></div>
-      <button class="btn" id="toConf">入力内容を確認する</button>
+    <!-- 「Mocopu」の文字も js/script.js が1文字ずつ作る -->
+    <h1 id="ttl" aria-label="Mocopu"></h1>
+
+    <div class="hint">↓ もこぷーをタッチしてみてね ↓</div>
+  </header>
+
+  <!-- 赤帯（流れる文字は js/script.js が #mq の中に入れる） -->
+  <div class="mq"><div id="mq"></div></div>
+
+
+  <!-- ========== コンセプト＋3つのカード ========== -->
+  <section>
+    <div class="rv">
+      <h2 class="mr">ふわもこ達に、<br>会いに行こう。</h2>
+      <p class="lead">ひみつの遊園地「Secret Amusement park」に、ふわふわの新しい仲間がやってきました。ブルーの“ふわ”とベージュの“もこ”。ふたりと遊んで、触れて、ちいさな冒険へ。ここでしか会えない一日限りのテーマパークです。</p>
     </div>
 
-    <div id="s2" class="hid">
-      <h3>ご入力内容の確認</h3>
-      <div class="sum" id="sum"></div>
-      <div class="acts"><button class="btn ghost" id="back">← 修正する</button><button class="btn" id="go">この内容で申し込む</button></div>
+    <div class="grid">
+
+      <!-- カード01：もこもこ撮影ゾーン -->
+      <div class="c rv">
+        <svg class="ill" viewBox="0 0 200 120" aria-hidden="true">
+          <rect x="20" y="10" width="72" height="98" fill="#fbefa6" transform="rotate(-6 56 59)"/>
+          <g filter="url(#fz2)">
+            <ellipse cx="38" cy="68" rx="11" ry="7" fill="#bcd5ef" transform="rotate(-25 38 68)"/>
+            <ellipse cx="72" cy="64" rx="11" ry="7" fill="#bcd5ef" transform="rotate(25 72 64)"/>
+            <circle cx="55" cy="68" r="19" fill="#bcd5ef"/>
+          </g>
+          <circle cx="48" cy="67" r="1.8" fill="#4b2b25"/>
+          <circle cx="62" cy="67" r="1.8" fill="#4b2b25"/>
+          <g fill="none" stroke="#8e3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M118 44l6-11h30l6 11"/>
+            <rect x="100" y="44" width="78" height="52" rx="12" fill="#fff9ef"/>
+            <circle cx="139" cy="70" r="17" fill="#e3c9a8"/>
+            <circle cx="139" cy="70" r="7"/>
+          </g>
+          <circle cx="167" cy="55" r="3" fill="#8e3b2f"/>
+          <path d="M95 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#e3c9a8"/>
+          <path d="M176 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#bcd5ef"/>
+        </svg>
+        <div class="n">01</div>
+        <h3>もこもこ撮影ゾーン</h3>
+        <p>黄色いフォトセットで、巨大もこぷーと一緒に記念撮影。</p>
+      </div>
+
+      <!-- カード02：ふわふわ・ライド -->
+      <div class="c rv">
+        <svg class="ill" viewBox="0 0 200 120" aria-hidden="true">
+          <g filter="url(#fz2)" fill="#bcd5ef">
+            <circle cx="50" cy="104" r="15"/>
+            <circle cx="80" cy="100" r="19"/>
+            <circle cx="118" cy="101" r="20"/>
+            <circle cx="150" cy="104" r="15"/>
+            <rect x="50" y="98" width="100" height="20"/>
+          </g>
+          <g stroke="#8e3b2f" stroke-width="3" stroke-linecap="round">
+            <path d="M100 4v10M55 52v46M100 52v46M145 52v46" fill="none"/>
+          </g>
+          <path d="M100 6l14 4-14 4z" fill="#8e3b2f"/>
+          <path d="M26 52Q100 -8 174 52z" fill="#f3b6a8" stroke="#8e3b2f" stroke-width="3" stroke-linejoin="round"/>
+          <g fill="#fbefa6" stroke="#8e3b2f" stroke-width="3">
+            <path d="M26 52a12 12 0 0 0 24 0M50 52a12 12 0 0 0 24 0M74 52a12 12 0 0 0 24 0M98 52a12 12 0 0 0 24 0M122 52a12 12 0 0 0 24 0M146 52a12 12 0 0 0 28 0"/>
+          </g>
+          <g filter="url(#fz2)" fill="#e3c9a8">
+            <ellipse cx="82" cy="80" rx="9" ry="5" transform="rotate(-25 82 80)"/>
+            <ellipse cx="118" cy="80" rx="9" ry="5" transform="rotate(25 118 80)"/>
+            <circle cx="100" cy="82" r="13"/>
+          </g>
+          <circle cx="95" cy="81" r="1.8" fill="#4b2b25"/>
+          <circle cx="105" cy="81" r="1.8" fill="#4b2b25"/>
+        </svg>
+        <div class="n">02</div>
+        <h3>ふわふわ・ライド</h3>
+        <p>雲みたいなメリーゴーランドでゆったり空中さんぽ。</p>
+      </div>
+
+      <!-- カード03：お迎えワークショップ -->
+      <div class="c rv">
+        <svg class="ill" viewBox="0 0 200 120" aria-hidden="true">
+          <g filter="url(#fz2)" fill="#bcd5ef">
+            <circle cx="62" cy="64" r="38"/>
+          </g>
+          <g fill="none" stroke="#8e3b2f" stroke-width="2.5" stroke-linecap="round">
+            <path d="M30 50Q62 70 94 46M26 68Q62 86 98 62M38 90Q62 78 84 92M44 34Q70 44 86 32"/>
+            <path d="M96 76Q120 112 140 92T168 104" stroke-dasharray="2 6"/>
+          </g>
+          <g stroke="#8e3b2f" stroke-width="4" stroke-linecap="round">
+            <path d="M118 20l60 62M178 20l-60 62"/>
+          </g>
+          <circle cx="118" cy="20" r="5" fill="#f3b6a8"/>
+          <circle cx="178" cy="20" r="5" fill="#f3b6a8"/>
+          <g filter="url(#fz2)" fill="#e3c9a8">
+            <ellipse cx="132" cy="96" rx="10" ry="6" transform="rotate(-25 132 96)"/>
+            <ellipse cx="166" cy="96" rx="10" ry="6" transform="rotate(25 166 96)"/>
+            <circle cx="149" cy="98" r="15"/>
+          </g>
+          <circle cx="143" cy="97" r="2" fill="#4b2b25"/>
+          <circle cx="155" cy="97" r="2" fill="#4b2b25"/>
+        </svg>
+        <div class="n">03</div>
+        <h3>お迎えワークショップ</h3>
+        <p>毛糸を選んで、自分だけのもこぷーマスコットを手作り。</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========== なでて遊ぶ（10回なでると特典） ========== -->
+  <section class="play rv" id="play">
+    <div class="eyebrow">Touch &amp; Play</div>
+    <h2 class="mr">ふわふわ度を<br>あげよう</h2>
+    <p>もこぷーをなでてみよう。10回なでると…？</p>
+
+    <div class="duo" id="playDuo"></div>
+
+    <!-- メーター（#mt の幅をJSで伸ばす） / なでた回数の表示 -->
+    <div class="meter"><i id="mt"></i></div>
+    <div class="rew" id="rew">なでた回数：0 / 10</div>
+  </section>
+
+
+  <!-- ========== イベント情報 ========== -->
+  <section id="info">
+    <div class="rv">
+      <div class="eyebrow">Information</div>
+      <h2>Event Info</h2>
     </div>
 
-    <div id="s3" class="hid done">
-      <div class="balloon">🎈</div>
-      <h3>Thank you!</h3>
-      <p>ご来場をお待ちしています。<br>ふわ〜っと会いましょう。</p>
-      <div class="tk"><div class="note">TICKET No.</div><b id="tn"></b><div id="tsum"></div><div class="qr" id="qr"></div></div>
-      <button class="btn ghost" onclick="location.reload()">最初に戻る</button>
+    <div class="info">
+
+      <!-- 日時 -->
+      <div class="c rv">
+        <h3>日時</h3>
+        <div class="row"><span>開催日</span><b>11/21(土)・22(日)・23(月・祝)</b></div>
+        <div class="row"><span>時間</span><b>10:00 – 18:00</b></div>
+        <div class="row"><span>入場枠</span><b>90分入替制</b></div>
+        <p class="note">※ 日程・時間は仮設定です</p>
+      </div>
+
+      <!-- 料金 -->
+      <div class="c rv">
+        <h3>料金</h3>
+        <div class="row"><span>おとな（中学生以上）</span><b>¥2,200</b></div>
+        <div class="row"><span>こども（4歳〜小学生）</span><b>¥1,200</b></div>
+        <div class="row"><span>3歳以下</span><b>無料</b></div>
+        <p class="note">※ 入場特典：もこぷーミニカード（全員）／料金は仮設定です</p>
+      </div>
+
+      <!-- アクセス -->
+      <div class="c rv">
+        <h3>アクセス</h3>
+        <p><b>Secret Amusement park 特設会場（仮）</b><br>東京都渋谷区○○ 1-2-3 ふわビル 3F</p>
+        <ul class="route">
+          <li>JR山手線「渋谷駅」ハチ公口</li>
+          <li>徒歩8分 ・ 黄色い風船が目印</li>
+          <li>特設会場 到着！</li>
+        </ul>
+      </div>
+
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>© Mocopu / Secret Amusement park<br><span class="note">本サイトのイベント情報は架空の仮設定です</span></footer>
 
-<script src="js/script.js"></script>
+  <!-- ========== 申し込みフォーム（デモ：送信されない） ========== -->
+  <!-- 3ステップ：#s1 入力 → #s2 確認 → #s3 完了（切り替えは js/script.js） -->
+  <section id="entry">
+    <div class="rv">
+      <div class="eyebrow">Entry</div>
+      <h2 class="mr">参加申し込み</h2>
+      <p class="note">※ デモフォームです。入力内容は送信・保存されません。</p>
+    </div>
+
+    <div class="form rv">
+
+      <!-- 進行バー -->
+      <div class="steps">
+        <span class="on" id="p1">1 入力</span>
+        <span id="p2">2 確認</span>
+        <span id="p3">3 完了</span>
+      </div>
+
+      <!-- ステップ1：入力 -->
+      <div id="s1">
+
+        <!-- 日にち・時間枠のボタンは js/script.js が作る -->
+        <fieldset>
+          <legend>日にちを選ぶ</legend>
+          <div class="chips" id="dates"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>時間枠を選ぶ</legend>
+          <div class="chips" id="slots"></div>
+        </fieldset>
+
+        <!-- 人数（data-k: a=おとな / c=こども / i=3歳以下、data-d: 増減する数） -->
+        <fieldset>
+          <legend>人数</legend>
+
+          <div class="st">
+            <span>おとな ¥2,200</span>
+            <div>
+              <button type="button" data-k="a" data-d="-1" aria-label="おとなを減らす">−</button>
+              <span id="va">1</span>
+              <button type="button" data-k="a" data-d="1" aria-label="おとなを増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="st">
+            <span>こども ¥1,200</span>
+            <div>
+              <button type="button" data-k="c" data-d="-1" aria-label="こどもを減らす">−</button>
+              <span id="vc">0</span>
+              <button type="button" data-k="c" data-d="1" aria-label="こどもを増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="st">
+            <span>3歳以下 無料</span>
+            <div>
+              <button type="button" data-k="i" data-d="-1" aria-label="3歳以下を減らす">−</button>
+              <span id="vi">0</span>
+              <button type="button" data-k="i" data-d="1" aria-label="3歳以下を増やす">＋</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- お迎えしたい子 -->
+        <fieldset>
+          <legend>お迎えしたい子（ワークショップ）</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="col" value="ブルー（ふわ）" checked><span>💙 ブルー</span></label>
+            <label class="chip"><input type="radio" name="col" value="ベージュ（もこ）"><span>🤎 ベージュ</span></label>
+          </div>
+        </fieldset>
+
+        <!-- お名前・メールアドレス（エラー文は .err に表示） -->
+        <fieldset>
+          <label class="t" for="nm">お名前</label>
+          <input type="text" id="nm" autocomplete="name" placeholder="例）もこ 太郎">
+          <p class="err" id="e-nm"></p>
+
+          <label class="t" for="em">メールアドレス</label>
+          <input type="email" id="em" autocomplete="email" placeholder="you@example.com">
+          <p class="err" id="e-em"></p>
+        </fieldset>
+
+        <!-- 日にち・時間・人数のエラー -->
+        <p class="err" id="e-g"></p>
+
+        <div class="tot"><span>合計</span><b id="tot">¥2,200</b></div>
+        <button class="btn" id="toConf">入力内容を確認する</button>
+      </div>
+
+      <!-- ステップ2：確認（内容は js/script.js が #sum に入れる） -->
+      <div id="s2" class="hid">
+        <h3>ご入力内容の確認</h3>
+        <div class="sum" id="sum"></div>
+        <div class="acts">
+          <button class="btn ghost" id="back">← 修正する</button>
+          <button class="btn" id="go">この内容で申し込む</button>
+        </div>
+      </div>
+
+      <!-- ステップ3：完了（チケット番号・QRは js/script.js が作る） -->
+      <div id="s3" class="hid done">
+        <div class="balloon">🎈</div>
+        <h3>Thank you!</h3>
+        <p>ご来場をお待ちしています。<br>ふわ〜っと会いましょう。</p>
+
+        <div class="tk">
+          <div class="note">TICKET No.</div>
+          <b id="tn"></b>
+          <div id="tsum"></div>
+          <div class="qr" id="qr"></div>
+        </div>
+
+        <button class="btn ghost" onclick="location.reload()">最初に戻る</button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========== フッター ========== -->
+  <footer>© Mocopu / Secret Amusement park<br><span class="note">本サイトのイベント情報は架空の仮設定です</span></footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
