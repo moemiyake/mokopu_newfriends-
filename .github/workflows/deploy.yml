@@ -1,0 +1,40 @@
+name: Deploy to Xserver
+
+# mainブランチにプッシュすると、サイトのファイルをXサーバーに自動でアップロードします。
+# 先に、GitHubのリポジトリの Settings → Secrets and variables → Actions に
+# FTP_SERVER / FTP_USERNAME / FTP_PASSWORD / FTP_DIR を登録してください。
+# 登録するまでは、アップロードの手順を飛ばします（エラーにはなりません）。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SECRETS: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' && secrets.FTP_DIR != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload via FTPS
+        if: env.HAS_SECRETS == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+
+      - name: Skipped (no secrets yet)
+        if: env.HAS_SECRETS != 'true'
+        run: echo "FTPの情報（Secrets）が未登録のため、アップロードをスキップしました。"
