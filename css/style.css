@@ -81,7 +81,7 @@ h2.mr{font-family:var(--sans);font-weight:700;font-size:clamp(32px,7vw,64px);lin
 .route li:last-child:after{display:none}
 /* form */
 .form{background:var(--sf);border-radius:36px;padding:clamp(22px,5vw,48px);max-width:none;margin:auto}
-@media(min-width:900px){.form{padding:48px 96px}}
+@media(min-width:900px){.form{padding:48px clamp(96px,12vw,160px)}}
 fieldset{border:0;padding:0;margin:0 0 26px}
 legend,label.t{font-weight:700;color:var(--ink);margin-bottom:8px;display:block;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
